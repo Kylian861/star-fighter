@@ -198,7 +198,7 @@
   /* ---------- 玩家 ---------- */
   const player = {
     x: 0, y: 0, r: 11, speed: 0.55,
-    hp: 5, maxHp: 5, lives: 3,
+    hp: 6, maxHp: 6, lives: 3,
     power: 1, shield: 0, invuln: 0,
     fireCd: 0, flame: 0, alive: true,
     targetX: 0, targetY: 0
@@ -209,7 +209,7 @@
     player.y = H - 96 * U;
     player.targetX = player.x;
     player.targetY = player.y;
-    player.hp = player.maxHp = 5;
+    player.hp = player.maxHp = 6;
     player.power = 1;
     player.shield = 0;
     player.invuln = 90;
@@ -360,13 +360,13 @@
     if (cfg === ENEMY_TYPES.heavy) {
       // 三向散射
       for (let i = -1; i <= 1; i++) {
-        eBullets.push(mkEBullet(e.x, e.y + e.r * 0.6, i * 1.25 * U, 3.1 * U, 4.6 * U));
+        eBullets.push(mkEBullet(e.x, e.y + e.r * 0.6, i * 1.15 * U, 2.7 * U, 4.6 * U));
       }
     } else {
       // 瞄准玩家
       const dx = player.x - e.x, dy = player.y - e.y;
       const d = Math.hypot(dx, dy) || 1;
-      const sp = 3.3 * U;
+      const sp = 2.85 * U;
       eBullets.push(mkEBullet(e.x, e.y + e.r * 0.6, (dx / d) * sp, (dy / d) * sp, 4.2 * U));
     }
     tone(320, 0.07, 'sawtooth', 0.03, 180);
@@ -454,7 +454,7 @@
     spawnParticles(player.x, player.y, 16, '#ff6b6b', 4.6 * U, 26);
     tone(180, 0.18, 'sawtooth', 0.18, 70);
     if (player.hp <= 0) killPlayer();
-    else { player.invuln = 62; }
+    else { player.invuln = 78; }
   }
 
   function killPlayer() {
